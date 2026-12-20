@@ -1,0 +1,85 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Сети • КСИС</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px 16px 60px;max-width:740px;background:#f5f6fc;color:#182045;font:16px/1.5 system-ui}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:white;border-radius:16px;padding:14px;font-weight:600}button:active{transform:scale(.98)}header,.row,section{display:flex;align-items:center;justify-content:space-between;gap:12px}header button{background:none;padding:10px 0}header{margin-bottom:24px}small{display:block;color:#626b86;font-size:14px;font-weight:450}h1,h2{line-height:1.14;letter-spacing:-.04em}h1{font-size:clamp(29px,6vw,42px);margin:8px 0 22px}h2{margin:26px 0 14px}section{background:#292367;color:white;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{width:44%;position:absolute;right:-3%;top:0;height:100%}section div{z-index:1}section button{background:#dafa88;padding:12px 18px}section h2{margin:5px 0 19px}section small{color:#dad5ff}.row,article,label{background:white;border-radius:17px;padding:16px;width:100%;margin:10px 0;text-align:left}.row span{flex:1}i{font-style:normal;padding:10px;border-radius:13px;background:#ece8ff;color:#5940ca}.row:nth-child(even) i{background:#d6f5eb;color:#147565}.go{width:100%;background:#5841d9;color:white;margin-top:14px}.go:disabled{opacity:.45}label{display:flex;gap:10px;align-items:center;border:2px solid transparent}label:has(:checked){border-color:#684dea}input{accent-color:#5841d9;width:20px;height:20px;flex:none}input[type=text]{width:100%;height:55px;border:1px solid #c4c8df;border-radius:12px;padding:12px}progress{width:100%;accent-color:#5841d9}article{line-height:1.65}footer{text-align:center;margin-top:26px}footer button{background:none;color:#5741be}b{color:#503abb}p{margin:10px 0}
+</style><header><button onclick="home()">◈　КСИС</button><button id=nav onclick="home()">Все темы</button></header><main></main>
+<script>
+const src='<!doctype html>'+document.documentElement.outerHTML,main=document.querySelector('main')
+const data=[
+['Коаксиальные кабели','Оба стандарта работают на 10 Мбит/с при сопротивлении 50 Ом. Запоминай тройками — длина сегмента, число узлов, минимальный шаг.<p><b>10Base2 · тонкий</b><br>185 м · 30 узлов · 0,5 м. Разъём BNC.</p><b>10Base5 · толстый</b><br>500 м · 100 узлов · 2,5 м. Цифра 5 напоминает о пяти сотнях метров.',
+'Максимум узлов в сегменте 10Base5?|100|На 500 м допускается 100 узлов.',
+'Сколько узлов допускает 10Base2?|30|Тонкий кабель — 185 м и 30 узлов.',
+'Длина сегмента 10Base2 в метрах, максимум?|185|Цифра 2 в названии округлена.',
+'Минимальный шаг между узлами 10Base5 в метрах?|2.5|У толстого шаг в пять раз больше, чем у тонкого.',
+'Какой разъём у 10Base2?|BNC;RJ-45;USB|BNC соединяет участки тонкого коаксиала.',
+'Сопротивление обоих кабелей в Ом?|50|Это волновое сопротивление коаксиала Ethernet.'],
+['Витая пара','Скрутка уменьшает помехи. UTP без экрана, STP с экраном, FTP с фольгой. Для обоих типов экранирования и UTP обычный канал Ethernet ограничен 100 м.<p><b>Категория · МГц · скорость на 100 м</b><br>5e · 100 · 1 Гбит/с<br>6 · 250 · 1 Гбит/с<br>6a · 500 · 10 Гбит/с<br>7 · 600 · 10 Гбит/с</p>МГц описывают полосу частот. 1 Гбит/с равен 1000 Мбит/с.',
+'Частота CAT7 в МГц?|600|500 МГц относится к 6a.',
+'Что поддерживает минимум 1000 Мбит/с на 100 м?|CAT5e,CAT6,CAT6a,CAT7;CAT3|Включай и гигабитные, и более быстрые категории.',
+'Какие кабели имеют наименьшую дальность в этом списке?|STP,UTP;Толстый коаксиал|Оба вида витой пары рассчитаны на 100 м, толстый коаксиал на 500 м.',
+'Какая витая пара без экрана?|UTP;FTP;STP|U означает unshielded.',
+'Частота CAT6 в МГц?|250|У 6a полоса вдвое шире.',
+'Какие категории рассчитаны на 10 Гбит/с на 100 м?|CAT6a,CAT7;CAT6;CAT5e|У CAT6 на такой скорости дальность меньше.'],
+['Обжим RJ-45','Ж обозначает оранжевый провод, Б — белую полосу. Читай от контакта 1 к 8.<p><b>568A</b>　БЗ З БЖ С БС Ж БК К<br><b>568B</b>　БЖ Ж БЗ С БС З БК К</p>У A первая пара зелёная, у B оранжевая. Синяя занимает 4 и 5, коричневая 7 и 8. Если просят справа, читай с конца.<p>100BASE-TX использует 1–2 и 3–6, гигабитный 1000BASE-T — все четыре пары. Прямой кабель одинаков на концах, классический кроссовер 100BASE-TX — A и B.</p>',
+'568B от 8-го контакта к 1-му. Ж — оранжевый.|К БК З БС С БЗ Ж БЖ;К БК Ж БС С БЖ З БЗ;БЖ Ж БЗ С БС З БК К|При обратном чтении шестой контакт идёт третьим. В B он зелёный.',
+'Пары для 100BASE-TX?|Зелёная,Оранжевая;Синяя;Коричневая|Это контакты 1–2 и 3–6.',
+'Сколько пар использует 1000BASE-T?|4|Гигабит задействует все восемь жил.',
+'Какой провод на контакте 1 в 568A?|Бело-зелёный;Зелёный;Бело-оранжевый|A начинается с зелёной пары, полосатый идёт первым.',
+'Какие схемы дают прямой кабель?|A–A,B–B;A–B|Одинаковый порядок сохраняется на обоих концах.',
+'Номер контакта синего одноцветного провода в 568B?|4|За ним на пятом идёт бело-синий.'],
+['Оборудование и OSI','<b>1 · Физический уровень</b><br>Повторитель восстанавливает сигнал. Концентратор повторяет его на все остальные порты. Даже несколько связанных концентраторов образуют один домен коллизий. Пока одна пара передаёт данные, остальные ждут.<p><b>2 · Канальный</b><br>Мост и коммутатор пересылают кадры по MAC-адресам. Каждый порт коммутатора отделяет домен коллизий.</p><b>3 · Сетевой</b><br>Маршрутизатор выбирает путь между сетями по IP-адресу.',
+'Одна пара компьютеров блокирует обмен остальных. Что их соединяет?|Концентратор;Мост;Коммутатор|У концентратора общая среда передачи.',
+'Кто работает на втором уровне?|Мост,Коммутатор;Повторитель;Маршрутизатор|Оба устройства анализируют кадры.',
+'По какому адресу маршрутизатор выбирает путь в IP-сети?|IP;MAC;URL|Адрес сети определяют по IP и маске.',
+'Номер уровня OSI повторителя?|1|Он восстанавливает физический сигнал.',
+'Какой адрес изучает обычный коммутатор для заполнения таблицы?|MAC отправителя;IP получателя;MAC получателя|Адрес отправителя связывается с входным портом.',
+'Сколько доменов коллизий у трёх соединённых между собой хабов?|1|Хабы повторяют сигналы во весь общий сегмент.'],
+['Кабельные системы','СКС — структурированная кабельная система. Горизонтальная подсистема соединяет этажный распределитель с розеткой рабочего места. Вертикальная магистраль связывает этажи здания, внешняя — здания.<p>Обычно 90 м стационарной линии плюс до 10 м соединительных шнуров дают 100 м канала.</p>Физический уровень задаёт типы кабелей и разъёмов, разводку контактов и кодирование битов 0 и 1.',
+'Какие свойства среды перечисляет лекция о физическом уровне?|Тип кабелей и разъёмов,Разводка контактов,Кодирование 0 и 1;Выбор IP-маршрута|Все три характеристики определяют физическую передачу битов.',
+'Что связывает этажный распределитель с розеткой?|Горизонтальная подсистема;Внешняя магистраль;Вертикальная магистраль|Это разводка в пределах этажа.',
+'Сколько метров обычно отводят стационарной линии из 100 м?|90|Остаётся 10 м для шнуров.',
+'Что связывает этажи одного здания?|Вертикальная магистраль;Горизонтальная подсистема;Абонентский шнур|Магистраль объединяет этажные распределители.',
+'Что связывает корпуса кампуса?|Внешняя магистраль;Розетка;Патч-корд рабочего места|Она проходит между зданиями.',
+'Как расшифровать СКС?|Структурированная кабельная система;Сетевая коммутационная станция|СКС объединяет кабели и соединительное оборудование.'],
+['Оптоволокно','Свет идёт по сердцевине. Её показатель преломления выше, чем у оболочки. При подходящем угле свет испытывает полное внутреннее отражение. Электромагнитные помехи не искажают оптический сигнал.<p>Одномодовое волокно с узкой сердцевиной подходит для дальних линий. В многомодовом свет проходит разными путями, поэтому импульс растягивается.</p>Броня защищает от механических нагрузок в грунте, под водой и в некоторых кабельных каналах. Для подвеса важна прочность на растяжение.',
+'Свет удерживается в сердцевине отражением от границы с оболочкой?|Да;Нет|Так работает полное внутреннее отражение.',
+'Какой из этих кабелей обычно бронируют по лекции?|Для укладки в грунт;Внутри здания;Подвесной самонесущий|Грунт создаёт механические нагрузки.',
+'Что передаёт информацию в волокне?|Свет;Электрический ток;Звуковые волны|Источник формирует оптические импульсы.',
+'У какого волокна уже сердцевина?|Одномодовое;Многомодовое|Малая сердцевина ограничивает число мод.',
+'Что выбрать для длинной магистрали при прочих равных?|Одномодовое;Многомодовое|Нет межмодовой дисперсии.',
+'Устойчива ли оптика к электромагнитным помехам?|Да;Нет|Сигнал переносит свет.'],
+['Wi-Fi и радиосвязь','В лекции чувствительность к электронному и атмосферному наложению относится к радиосвязи. Инфракрасный сигнал задерживают стены. Для направленной микроволновой линии обычно нужна прямая видимость.<p><b>IEEE 802.11 · ГГц · Мбит/с</b><br>a · 5 · 54<br>b · 2,4 · 11<br>g · 2,4 · 54<br>n · 2,4 и 5 · до 600<br>ac · 5 · до 6933</p>Это теоретические максимумы. WLAN означает беспроводную локальную сеть.',
+'Что чувствительно к электронному и атмосферному наложению по формулировке лекции 15?|Радиосвязь;Инфракрасная связь;Микроволновая связь|Именно так в лекции описана радиопередача.',
+'Какие стандарты достигают максимума 54 Мбит/с?|802.11a,802.11g;802.11b;802.11n|Скорость совпадает, диапазоны разные.',
+'Максимум 802.11b в Мбит/с?|11|Буква b соответствует 11 Мбит/с на 2,4 ГГц.',
+'Какой стандарт из списка работает и на 2,4 и на 5 ГГц?|802.11n;802.11a;802.11g;802.11ac|У n предусмотрены оба диапазона.',
+'Какой сигнал задерживает обычная непрозрачная стена внутри комнаты?|Инфракрасный;Любой радиосигнал|Инфракрасная связь использует свет.',
+'Диапазон 802.11ac в ГГц?|5|Это стандарт Wi-Fi 5.']]
+const bank=data.flatMap(([title,note,...qs],t)=>qs.map((s,i)=>{let [q,k,e]=s.split('|'),[a,...no]=k.split(';');return {q,e,t,id:t+'-'+i,a:a.split(','),no}}))
+let state={},list,pos,score,topic,wrong
+try{state=JSON.parse(localStorage.seti4||'{}')}catch{}
+function show(html){main.innerHTML=html;scrollTo(0,0)}
+function shuffle(arr){arr=[...arr];for(let i=arr.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const errors=()=>bank.filter(x=>state[x.id]===false)
+function home(){
+let done=bank.filter(x=>state[x.id]).length
+show(`<small>ТЕСТ № 4　 /　 ЛЕКЦИИ 13–16</small><h1>Компьютерные сети</h1>
+<section><div><small>13 вопросов · все темы</small><h2>Пробный тест</h2><button onclick="start(-1)">Начать　→</button></div><svg viewBox="0 0 200 160"><g stroke="#a699ff" stroke-width="2" fill="none">${Array.from({length:14},(_,i)=>'<path d="M210 '+(15+i*8)+' C75 -60 180 210 32 '+(131+i*5)+'"/>').join('')}</g><circle cx="122" cy="76" r="13" fill="#dafa88"/><circle cx="172" cy="25" r="7" fill="white"/></svg></section>
+<h2>Темы</h2><small>Верно решено ${done} из 42</small><progress max=42 value=${done}></progress>
+${errors().length?'<button class=row onclick="start(-2)">Повторить ошибки · '+errors().length+' →</button>':''}
+${data.map(([title],i)=>`<button class=row onclick="lesson(${i})"><i>0${i+1}</i><span>${title}<small>Теория · ${bank.filter(x=>x.t===i&&state[x.id]).length} из 6</small></span>›</button>`).join('')}
+<footer><small>Прогресс хранится в этом браузере</small><button onclick="save()">↓ Скачать офлайн-версию</button></footer>`)}
+function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([src],{type:'text/html'}));a.download='seti.html';a.click()}
+function lesson(t){show(`<small>ТЕОРИЯ　 /　 0${t+1}</small><h1>${data[t][0]}</h1><article>${data[t][1]}</article><button class=go onclick="start(${t})">Начать тест · 6 вопросов →</button>`)}
+function start(t){topic=t;list=shuffle(t===-2?errors():bank.filter(x=>t<0||x.t===t));if(t===-1)list=list.slice(0,13);pos=score=0;wrong=[];ask()}
+function ask(){
+if(pos===list.length){show(`<small>РЕЗУЛЬТАТ</small><h1>${score} из ${pos} верно</h1>${wrong.map(x=>'<article>'+x.q+'<p><b>'+x.a.join(' · ')+'</b></p>'+x.e+'</article>').join('')||'Отлично! Все ответы верны.'}${wrong.length?'<button class=go onclick="list=shuffle(wrong);wrong=[];pos=score=0;ask()">Исправить ошибки</button>':''}<button class=go onclick="home()">К темам</button>`);return}
+let {q,a,no,t}=list[pos],multi=a.length>1
+show(`<small>${data[t][0]}　 /　 ${pos+1} из ${list.length}</small><progress value=${pos+1} max=${list.length}></progress><h2>${q}</h2><small>${!no.length?'Введи число':multi?'Выбери все подходящие ответы':'Один ответ'}</small><form>${no.length?shuffle([...a,...no]).map(v=>`<label><input name=r type=${multi?'checkbox':'radio'} value="${v}">${v}</label>`).join(''):'<input type=text name=r inputmode=decimal required>'}<div id=feedback aria-live=polite></div><button class=go disabled>Проверить</button></form>`)
+let f=main.querySelector('form'),btn=f.querySelector('button'),values=()=>new FormData(f).getAll('r')
+f.oninput=()=>btn.disabled=!values().some(v=>v.trim())
+f.onsubmit=ev=>{ev.preventDefault();let x=list[pos],v=values(),ok=no.length?v.length===a.length&&a.every(z=>v.includes(z)):Number(v[0].trim().replace(',','.'))===Number(a[0]);if(ok)score++;else wrong.push(x);state[x.id]=ok;try{localStorage.seti4=JSON.stringify(state)}catch{}
+f.querySelectorAll('input').forEach(el=>el.disabled=true)
+f.querySelector('#feedback').innerHTML='<article style="background:'+(ok?'#d9f7ea':'#ffebe3')+'"><strong>'+(ok?'Верно!':'Правильный ответ — '+a.join(' · '))+'</strong><br>'+x.e+'</article>'
+btn.textContent=++pos===list.length?'Результат':'Дальше →';f.onsubmit=e=>{e.preventDefault();ask()};btn.scrollIntoView({block:'nearest'})}}
+home()
+</script></html>
