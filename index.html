@@ -1,7 +1,7 @@
 <!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Сети • КСИС</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:20px 16px 60px;max-width:740px;background:#f5f6fc;color:#182045;font:16px/1.5 system-ui}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:white;border-radius:16px;padding:14px;font-weight:600}button:active{transform:scale(.98)}header,.row,section{display:flex;align-items:center;justify-content:space-between;gap:12px}header button{background:none;padding:10px 0}header{margin-bottom:24px}small{display:block;color:#626b86;font-size:14px;font-weight:450}h1,h2{line-height:1.14;letter-spacing:-.04em}h1{font-size:clamp(29px,6vw,42px);margin:8px 0 22px}h2{margin:26px 0 14px}section{background:#292367;color:white;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{width:44%;position:absolute;right:-3%;top:0;height:100%}section div{z-index:1}section button{background:#dafa88;padding:12px 18px}section h2{margin:5px 0 19px}section small{color:#dad5ff}.row,article,label{background:white;border-radius:17px;padding:16px;width:100%;margin:10px 0;text-align:left}.row span{flex:1}i{font-style:normal;padding:10px;border-radius:13px;background:#ece8ff;color:#5940ca}.row:nth-child(even) i{background:#d6f5eb;color:#147565}.go{width:100%;background:#5841d9;color:white;margin-top:14px}.go:disabled{opacity:.45}label{display:flex;gap:10px;align-items:center;border:2px solid transparent}label:has(:checked){border-color:#684dea}input{accent-color:#5841d9;width:20px;height:20px;flex:none}input[type=text]{width:100%;height:55px;border:1px solid #c4c8df;border-radius:12px;padding:12px}progress{width:100%;accent-color:#5841d9}article{line-height:1.65}footer{text-align:center;margin-top:26px}footer button{background:none;color:#5741be}b{color:#503abb}p{margin:10px 0}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:clamp(13px,3.8vw,16px);table-layout:fixed;overflow-wrap:anywhere;hyphens:auto}td{padding:8px 4px;border-bottom:1px solid #deddf0}tr:first-child,details{background:#edeaff;color:#372781}tr:first-child,summary{font-weight:600}details{padding:16px;border-radius:16px}summary{cursor:pointer}textarea{width:100%;border:1px solid #aaa;border-radius:14px;padding:12px;font:inherit}label input{flex-shrink:0}</style><header><button onclick="home()">◈　КСИС</button><button id=nav onclick="home()">Все темы</button></header><main></main>
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:clamp(13px,3.8vw,16px);table-layout:fixed;overflow-wrap:anywhere;hyphens:auto}td{padding:8px 4px;border-bottom:1px solid #deddf0}tr:first-child,details{background:#edeaff;color:#372781}tr:first-child,summary{font-weight:600}details{padding:16px;border-radius:16px}summary{cursor:pointer}textarea{width:100%;border:1px solid #aaa;border-radius:14px;padding:12px;font:inherit}label input{flex-shrink:0}#map{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px;margin:12px 0}#map button{min-height:44px;padding:4px;border-radius:10px}#map .done{background:#b6ebdc;color:#124936}#map .draft{background:#ffe0a2;color:#603900}#map [aria-current=true]{outline:2px solid #5841d9;outline-offset:1px}#mapbox{margin:10px 0}#mapbox summary{padding:3px;cursor:pointer}.steps{display:flex;gap:10px;margin:14px 0}.steps button{flex:1;padding:13px 6px}.steps button:disabled{opacity:.45}.steps .forward{background:#292367;color:white}#jump{width:100%;color:#4832b7;margin-top:8px}</style><header><button onclick="home()">◈　КСИС</button><button id=nav onclick="home()">Все темы</button></header><main></main>
 <script>
 const src='<!doctype html>'+document.documentElement.outerHTML,main=document.querySelector('main')
 const data=[
@@ -116,7 +116,7 @@ return shuffle(picks.concat(all.filter(x=>!picks.includes(x))).slice(0,13))
 function lesson(t){show(`<small>ТЕОРИЯ　 /　 0${t+1}</small><h1>${data[t][0]}</h1><article>${data[t][1]}</article>${more(t)}<article><b>Из сборника</b><p>${notes[t]}</p></article><button class=go onclick="start(${t})">Начать тест · ${pool(t).length} →</button><button class=row onclick="start(${t},pool(${t}).filter(x=>!state[x.id]))" ${pool(t).every(x=>state[x.id])?'hidden style="display:none"':''}>Только нерешённые →</button>`)}
 function start(t,custom){
 topic=t;exam=t===-1;list=custom||(exam?examSet():t===-2?errors():t===-3?shots():t===-4?shuffle(old):t===-5?bank.filter(x=>x.flag):shuffle(pool(t)))
-pos=score=0;wrong=[];review=[];answers=[];ask()
+pos=score=0;wrong=[];review=[];answers=[];draft=[];checked=[];seenAnswers=[];ask()
 }
 function safe(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function result(x,v,ok){
@@ -130,31 +130,72 @@ function finish(){
 if(exam)list.forEach((x,i)=>record(x,answers[i],correct(x,answers[i])))
 show(`<small>${exam?'ЭКЗАМЕН':'ТРЕНИРОВКА'}</small><h1>${score} из ${list.length} верно</h1>${wrong.length?'<button class=go onclick="start(-2,wrong.slice())">Исправить ошибки · '+wrong.length+'</button>':'Все ответы верны!'}<button class=row onclick="start('+topic+',topic===-2?shuffle(list):undefined)">Ещё раз →</button><button class=row onclick="home()">К темам</button><h2>Разбор</h2>${review.join('')}`.replace("'+topic+'",topic))}
 function plug(s){return '<div style="display:flex;gap:2px;background:#d5d9eb;padding:7px;border-radius:6px">'+s.split('').map((v,i)=>`<span style="width:10px;height:42px;background:${[0,2,4,6].includes(i)?'linear-gradient(white 46%,transparent 46%),':''}${({o:'#e98222',g:'#178648',b:'#2687ec',k:'#814c34'})[v]}"></span>`).join('')+'</div>'}
+let draft=[],checked=[],seenAnswers=[]
+function complete(i){return exam?!!answers[i]?.length:checked[i]!==undefined}
+function remaining(){return list.map((_,i)=>i).filter(i=>!complete(i))}
+function goTo(i){pos=i;ask()}
+function advance(){
+let rest=remaining()
+if(!rest.length)return exam?summaryPage():finish()
+goTo(rest.find(i=>i>pos)??rest[0])
+}
+function grid(){
+return '<div id=map>'+list.map((_,i)=>{
+let status=complete(i)?'done':draft[i]?.length?'draft':''
+let hint=status==='done'?(exam?'ответ дан':'проверено'):status?'черновик':'без ответа'
+return `<button type=button title="${hint}" aria-label="Вопрос ${i+1}, ${hint}" aria-current="${i===pos}" class="${status}" onclick="goTo(${i})">${i+1}</button>`
+}).join('')+'</div><small>Белый — без ответа. Зелёный — '+(exam?'ответ выбран.':'проверено. Жёлтый — черновик.')+'</small>'
+}
+function refresh(){
+let rest=remaining()
+document.querySelector('#count').textContent='Все вопросы · '+(exam?'ответов ':'проверено ')+(list.length-rest.length)+' из '+list.length
+document.querySelector('#numbers').innerHTML=grid()+(rest.length?`<button id=jump onclick="goTo(${rest.find(i=>i!==pos)??rest[0]})">К нерешённым · ${rest.length}</button>`:'')
+}
+function summaryPage(){
+let rest=remaining()
+show(`<small>${exam?'ЭКЗАМЕН':'ТРЕНИРОВКА'}</small><h2>${rest.length?'Осталось решить · '+rest.length:'Все вопросы пройдены'}</h2>Нажми на номер, чтобы вернуться к заданию.${grid()}<button class=go onclick="${rest.length?'goTo('+rest[0]+')':'finish()'}">${rest.length?'Продолжить с № '+(rest[0]+1):exam?'Сдать экзамен':'Результат'}</button><button class=row onclick="ask()">← Назад к вопросу</button>`)
+}
 function ask(){
 if(pos>=list.length)return finish()
-let x=list[pos],{q,o,a,t}=x,multi=a.length>1,free=manual(x),num=!o.length&&!free&&!/^Б/.test(a[0]),prev=answers[pos]||[]
+let x=list[pos],{q,o,a,t}=x,multi=a.length>1,free=manual(x),num=!o.length&&!free&&!/^Б/.test(a[0]),prev=draft[pos]||[]
 show(`<small>${exam?'Экзамен':data[t][0]}　 /　 ${pos+1} из ${list.length}</small><progress value=${pos+1} max=${list.length}></progress>
-<small>${source(x)}</small><h2 style="font-size:clamp(18px,4vw,23px);line-height:1.34;letter-spacing:-.015em">${q}</h2>
+<details id=mapbox><summary id=count></summary><div id=numbers></div></details><small>${source(x)}</small><h2 style="font-size:clamp(18px,4vw,23px);line-height:1.34;letter-spacing:-.015em">${q}</h2>
 ${x.ref==='3.6'?'<div class=row>'+plug('oogbbgkk')+'—'+plug('ggobbokk')+'</div><small>Схема по рисунку PDF · контакт 1 слева</small>':''}
 ${/568|RJ-45/.test(q)?'<small>БЗ — бело-зелёный, З — зелёный, БС — бело-синий, С — синий, БЖ — бело-жёлтый, Ж — жёлтый, БК — бело-коричневый, К — коричневый.</small>':''}
 <p>${o.length?(multi?'Выбери все подходящие варианты':'Один ответ'):free?'Сформулируй ответ и сверь с образцом':num?'Введи число без единиц':'Введи цвета сокращённо, через пробел'}</p><form>
-${o.length?o.map((v,i)=>`<label><input name=r type=${multi?'checkbox':'radio'} value="${i}" ${prev.includes(v)?'checked':''}>${v}</label>`).join(''):free?'<textarea aria-label="Твой ответ" name=r placeholder="Можно ответить устно" rows=3></textarea>':`<input type=text aria-label="Ответ" name=r inputmode=${num?'decimal':'text'} required>`}
-<div id=feedback aria-live=polite></div><button class=go ${free||prev.length?'':'disabled'}>${exam?(pos===12?'Сдать экзамен':'Дальше →'):free?'Показать образец':'Проверить'}</button></form>${exam&&pos?'<button class=row id=back>← Назад</button>':''}`)
-let f=main.querySelector('form'),btn=f.querySelector('button'),fb=f.querySelector('#feedback'),values=()=>new FormData(f).getAll('r').map(v=>o.length?o[+v]:v.trim())
+${o.length?o.map((v,i)=>`<label><input name=r type=${multi?'checkbox':'radio'} value="${i}" ${prev.includes(String(i))?'checked':''}>${v}</label>`).join(''):free?'<textarea aria-label="Твой ответ" name=r placeholder="Можно ответить устно" rows=3></textarea>':`<input type=text aria-label="Ответ" name=r inputmode=${num?'decimal':'text'} required>`}
+<div id=feedback aria-live=polite></div><button class=go ${exam?'hidden':''}>${free?'Показать образец':'Проверить'}</button></form>
+<div class=steps><button onclick="goTo(pos-1)" ${pos?'':'disabled'}>← Назад</button><button class=forward onclick="pos+1<list.length?goTo(pos+1):summaryPage()">${pos+1<list.length?'Дальше →':'К обзору →'}</button></div>
+<small>Можно пропустить вопрос и вернуться по номеру в меню «Все вопросы».</small>${exam?'<button class=row onclick="summaryPage()">К сдаче экзамена →</button>':''}`)
+let f=main.querySelector('form'),btn=f.querySelector('.go'),fb=f.querySelector('#feedback')
 if(!o.length)f.elements.r.value=prev[0]||''
-if(exam&&pos)main.querySelector('#back').onclick=()=>{let v=values();answers[pos]=v.filter(Boolean);pos--;ask()}
-f.oninput=()=>btn.disabled=!free&&!values().some(Boolean)
-f.onsubmit=ev=>{ev.preventDefault();let v=values()
-if(exam){answers[pos++]=v;ask();return}
-f.querySelectorAll('input,textarea').forEach(el=>el.disabled=true)
-let next=ok=>{record(x,v,ok);pos++;ask()}
-if(free){
-fb.innerHTML='<article><b>'+a[0]+'</b><p>'+x.e+'</p></article><button type=button class=row>Нужно повторить</button>'
-fb.querySelector('button').onclick=()=>next(false);btn.textContent='Мой ответ совпал';f.onsubmit=e=>{e.preventDefault();next(true)}
-}else{
-let ok=correct(x,v);record(x,v,ok)
-fb.innerHTML='<article style="background:'+(ok?'#d9f7ea':'#ffebe3')+'"><b>'+(ok?'Верно!':'Ответ — '+a.join(' · '))+'</b><br>'+x.e+'</article>'
-btn.textContent=pos+1===list.length?'Результат':'Дальше →';f.onsubmit=e=>{e.preventDefault();pos++;ask()}}
-btn.scrollIntoView({block:'nearest'})}}
+function saveDraft(){
+draft[pos]=new FormData(f).getAll('r').filter(v=>v.trim())
+answers[pos]=draft[pos].map(v=>o.length?o[+v]:v.trim())
+btn.disabled=!free&&!answers[pos].length
+refresh()
+}
+saveDraft();f.oninput=saveDraft
+function lock(){f.querySelectorAll('input,textarea').forEach(el=>el.disabled=true)}
+function marked(ok){
+lock()
+fb.innerHTML='<article style="background:'+(ok?'#d9f7ea':'#ffebe3')+'"><b>'+(ok?'Верно!':'Ответ — '+safe(a.join(' · ')))+'</b>'+(ok&&free?'<p>'+safe(a[0])+'</p>':'')+'<br>'+x.e+'</article>'
+btn.disabled=false;btn.textContent=remaining().length?'К следующему нерешённому →':'Результат'
+f.onsubmit=e=>{e.preventDefault();advance()};refresh()
+}
+function grade(ok){
+if(complete(pos))return
+checked[pos]=ok;record(x,answers[pos],ok);marked(ok);btn.scrollIntoView({block:'nearest'})
+}
+function reveal(){
+lock();seenAnswers[pos]=true
+fb.innerHTML='<article><b>'+safe(a[0])+'</b><p>'+x.e+'</p></article><button type=button class=row>Нужно повторить</button>'
+fb.querySelector('button').onclick=()=>grade(false);btn.textContent='Мой ответ совпал';f.onsubmit=e=>{e.preventDefault();grade(true)}
+}
+f.onsubmit=e=>{e.preventDefault();saveDraft()
+if(exam){if(pos+1<list.length)goTo(pos+1);else summaryPage();return}
+if(free){reveal();btn.scrollIntoView({block:'nearest'})}else grade(correct(x,answers[pos]))}
+if(!exam&&complete(pos))marked(checked[pos]);else if(seenAnswers[pos])reveal()
+}
 home()
 </script></html>
