@@ -104,7 +104,7 @@ function more(t){
 let [h,p,table,j,r,q,a]=extra[t]
 return '<article><b>'+h+'</b><p>'+p+'</p><table>'+table.split('/').map((row,i)=>'<tr>'+row.split('|').map(v=>'<td>'+v.replace('Гбит в с','Гбит/с').replace('Мбит в с','Мбит/с')+'</td>').join('')+'</tr>').join('')+'</table><b>'+j+'</b><p>'+r+'</p></article><details><summary>Проверь себя · '+q+'</summary><p>'+a+'</p></details>'}
 
-const pool=t=>bank.filter(x=>x.t===t)
+const pool=t=>bank.filter(x=>x.t===t||(t===1&&x.id==='src47'))
 const shots=()=>bank.filter(x=>x.ref.includes('Скрин')).sort((a,b)=>+a.ref.split('№')[1]-b.ref.split('№')[1])
 const manual=x=>!x.o.length&&!/^\d+(?:\.\d+)?$/.test(x.a[0])&&!/^Б/.test(x.a[0])
 let exam,review,answers
@@ -181,7 +181,7 @@ show(`<small>${exam?'ЭКЗАМЕН':'ТРЕНИРОВКА'}</small><h2>${rest.l
 function ask(){
 if(pos>=list.length)return finish()
 let x=list[pos],{q,o,a,t}=x,multi=a.length>1,free=manual(x),num=!o.length&&!free&&!/^Б/.test(a[0]),prev=draft[pos]||[]
-show(`<small>${exam?'Экзамен':data[t][0]}　 /　 ${pos+1} из ${list.length}</small><progress value=${pos+1} max=${list.length}></progress>
+show(`<small>${exam?'Экзамен':data[topic>=0?topic:t][0]}　 /　 ${pos+1} из ${list.length}</small><progress value=${pos+1} max=${list.length}></progress>
 <details id=mapbox><summary id=count></summary><div id=numbers></div></details><small>${source(x)}</small><h2 style="font-size:clamp(18px,4vw,23px);line-height:1.34;letter-spacing:-.015em">${q}</h2>
 ${x.ref==='3.6'?'<div class=row>'+plug('oogbbgkk')+'—'+plug('ggobbokk')+'</div><small>Схема по рисунку PDF · контакт 1 слева</small>':''}
 ${/568|RJ-45/.test(q)?'<small>БЗ — бело-зелёный, З — зелёный, БС — бело-синий, С — синий, БЖ — бело-жёлтый, Ж — жёлтый, БК — бело-коричневый, К — коричневый.</small>':''}
