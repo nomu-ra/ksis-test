@@ -126,9 +126,13 @@ function source(x){return (/^\d/.test(x.ref)?'PDF · ':'')+x.ref+(x.flag?' · С
 function record(x,v,ok){if(ok)score++;else wrong.push(x);state[x.id]=ok;review.push(result(x,v,ok));try{localStorage.seti4=JSON.stringify(state)}catch{}}
 const norm=v=>v.toUpperCase().replace(/[\s,;–-]/g,'').replaceAll('3','З')
 function correct(x,v){return x.o.length?v.length===x.a.length&&x.a.every(z=>v.includes(z)):/^Б/.test(x.a[0])?norm(v[0])===norm(x.a[0]):Number(v[0].trim().replace(',','.'))===Number(x.a[0])}
+function examResult(points,total){
+const percent=(100*points/total).toLocaleString('ru-RU',{maximumFractionDigits:2})
+return `<section style="margin:10px 0 16px"><div style="width:100%"><small>Правильных ответов</small><h1 style="font-size:48px;margin:4px 0;color:#dafa88">${percent}%</h1><div>${points} из ${total} верно</div><progress aria-label="Набрано баллов" style="accent-color:#dafa88" max="${total}" value="${points}"></progress></div></section><details><summary>Как рассчитан результат?</summary><p>${points} ÷ ${total} × 100 = ${percent}%</p>За каждый полностью правильный ответ даётся 1 балл. Если вариантов несколько, нужно выбрать все верные и ни одного лишнего. Веса заданий у преподавателя могут отличаться.</details>`
+}
 function finish(){
 if(exam)list.forEach((x,i)=>record(x,answers[i],correct(x,answers[i])))
-show(`<small>${exam?'ЭКЗАМЕН':'ТРЕНИРОВКА'}</small><h1>${score} из ${list.length} верно</h1>${wrong.length?'<button class=go onclick="start(-2,wrong.slice())">Исправить ошибки · '+wrong.length+'</button>':'Все ответы верны!'}<button class=row onclick="start('+topic+',topic===-2?shuffle(list):undefined)">Ещё раз →</button><button class=row onclick="home()">К темам</button><h2>Разбор</h2>${review.join('')}`.replace("'+topic+'",topic))}
+show(`<small>${exam?'ЭКЗАМЕН':'ТРЕНИРОВКА'}</small>${exam&&list.length===13?examResult(score,list.length):`<h1>${score} из ${list.length} верно</h1>`}${wrong.length?'<button class=go onclick="start(-2,wrong.slice())">Исправить ошибки · '+wrong.length+'</button>':'Все ответы верны!'}<button class=row onclick="start('+topic+',topic===-2?shuffle(list):undefined)">Ещё раз →</button><button class=row onclick="home()">К темам</button><h2>Разбор</h2>${review.join('')}`.replace("'+topic+'",topic))}
 function plug(s){return '<div style="display:flex;gap:2px;background:#d5d9eb;padding:7px;border-radius:6px">'+s.split('').map((v,i)=>`<span style="width:10px;height:42px;background:${[0,2,4,6].includes(i)?'linear-gradient(white 46%,transparent 46%),':''}${({o:'#e98222',g:'#178648',b:'#2687ec',k:'#814c34'})[v]}"></span>`).join('')+'</div>'}
 let draft=[],checked=[],seenAnswers=[]
 function complete(i){return exam?!!answers[i]?.length:checked[i]!==undefined}
